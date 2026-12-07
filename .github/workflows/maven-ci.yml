@@ -1,0 +1,52 @@
+name: Java Maven CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build Application
+        run: mvn clean compile
+
+      - name: Run JUnit Tests
+        run: mvn test
+
+      - name: Package Application
+        run: mvn package
+
+  performance-check:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build Application
+        run: mvn clean package
+
+      - name: Execute Application
+        run: |
+          java -cp target/classes \
+          com.lab.performance.App
