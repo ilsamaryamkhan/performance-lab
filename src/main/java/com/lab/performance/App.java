@@ -17,8 +17,7 @@ public class App {
         for (int i = 1; i <= 100000; i++) {
             orders.add(i);
         }
-
-        int total = "Invalid";
+        long total = calculateTotal(orders);
         System.out.println("Total Orders: " + orders.size());
         System.out.println("Sum of Order IDs: " + total);
 
